@@ -1,8 +1,17 @@
 local response = request({
-    Url = "https://evidentmode.stremlingremlin.workers.dev",
+    Url = "https://evidentmode.stremlingremlin.workers.dev/",
     Method = "GET",
     Headers = {
         ["beta-v1-gng"] = "1"
     }
 })
-loadstring(response.Body)()
+local fn, err = loadstring(response.Body)
+
+if not fn then
+    warn("COMPILE ERROR:", err)
+else
+    local ok, result = pcall(fn)
+    if not ok then
+        warn("EXECUTION ERROR:", result)
+    end
+end
